@@ -9,6 +9,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Icon;
+import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -27,11 +28,12 @@ import java.util.function.Consumer;
 
 /**
  * Settings screen: tile durations, a button that offers to add the tiles to the
- * Quick Settings panel, and a checklist of the permissions the alarm needs.
+ * Quick Settings panel, the alarm sound, and a checklist of the permissions the alarm needs.
  */
 public class MainActivity extends Activity {
 
     private static final int REQ_NOTIF = 1;
+    private static final int REQ_SOUND = 2;
 
     private final EditText[] minuteFields = new EditText[Prefs.MAX_TILES];
     private final EditText[] secondFields = new EditText[Prefs.MAX_TILES];
@@ -83,6 +85,14 @@ public class MainActivity extends Activity {
             @Override
             public void onClick(View v) {
                 requestAddTile(0, true);
+            }
+        });
+
+        Button sound = findViewById(R.id.btnSound);
+        sound.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                pickSound();
             }
         });
 
@@ -164,6 +174,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         refreshChecks();
+        refreshSound();
     }
 
     // ---- durations ---------------------------------------------------------
@@ -294,6 +305,48 @@ public class MainActivity extends Activity {
         } catch (RuntimeException e) {
             Toast.makeText(this, R.string.toast_add_manually, Toast.LENGTH_LONG).show();
         }
+    }
+
+    // ---- alarm sound -------------------------------------------------------
+
+    private void refreshSound() {
+        TextView name = findViewById(R.id.tvSound);
+        name.setText(AlarmSound.title(this));
+    }
+
+    /** Opens the phone's own sound picker, which plays each sound as it is tapped. */
+    private void pickSound() {
+        Uri current = AlarmSound.picked(this);
+        Intent i = new Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, getString(R.string.sound_picker_title))
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, Settings.System.DEFAULT_ALARM_ALERT_URI)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
+                        current == null ? Settings.System.DEFAULT_ALARM_ALERT_URI : current);
+        try {
+            startActivityForResult(i, REQ_SOUND);
+        } catch (RuntimeException e) {
+            Toast.makeText(this, R.string.toast_no_sound_picker, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_SOUND || resultCode != RESULT_OK || data == null) {
+            return;
+        }
+        Uri uri = data.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri.class);
+        if (uri == null || Settings.System.DEFAULT_ALARM_ALERT_URI.equals(uri)) {
+            Prefs.setSound(this, null);
+        } else if (AlarmSound.playable(this, uri) != null) {
+            Prefs.setSound(this, uri.toString());
+        } else {
+            Toast.makeText(this, R.string.toast_sound_unusable, Toast.LENGTH_LONG).show();
+        }
+        refreshSound();
     }
 
     // ---- checks ------------------------------------------------------------

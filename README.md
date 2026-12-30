@@ -10,10 +10,12 @@ interaction: one swipe, one tap, no unlocking.
 - The running countdown is a lock-screen notification with **+1 min** and **Cancel**.
 - Tap a running tile → cancels it.
 - When time is up: a full-screen **Time's up** screen appears over the lock screen,
-  the phone's alarm sound loops on the *alarm* volume (so it rings through silent
+  the alarm sound loops on the *alarm* volume (so it rings through silent
   mode), and it vibrates. **Stop**, **+1 min** or **Redo** (the same timer again, from
   the start) on that screen or on the notification; tapping the tile also stops it.
   It gives up on its own after 5 minutes.
+- All timers share one sound: the phone's alarm sound, or another picked in the app under
+  **Alarm → Timer sound**. If a picked sound is later deleted, the phone's alarm sound plays.
 - The tiles are independent, so several timers can run at once.
 - Timers are re-armed after a reboot; one that would have fired while the phone was
   off shows a "Timer missed" notification instead.
@@ -73,7 +75,7 @@ the end time and hands it to the system as an exact alarm
 notification's own chronometer, drawn by the system. The app's process only wakes
 up when something happens — a tile tap, a notification button, or the alarm
 firing. When it fires, a short-lived foreground service (`RingService`) loops the
-alarm ringtone on the alarm audio stream, vibrates, and posts a notification with a
+alarm sound on the alarm audio stream, vibrates, and posts a notification with a
 full-screen intent, which is what brings `RingingActivity` up over the lock screen.
 
 Files:
@@ -89,7 +91,8 @@ Files:
 | `RingingActivity` | Full-screen Time's up with Stop / +1 min / Redo |
 | `EdgeToEdge` | Keeps content clear of the system bars |
 | `AlarmReceiver`, `ActionReceiver`, `BootReceiver` | Alarm firing, notification buttons, reboot |
-| `MainActivity` | Durations, add-tiles button, permission checklist, test button |
+| `AlarmSound` | The picked sound, or the phone's alarm sound if it can't be opened |
+| `MainActivity` | Durations, add-tiles button, sound picker, permission checklist, test button |
 | `Prefs` | The handful of persisted values |
 
 Things Samsung might do differently, not yet tested: whether

@@ -11,6 +11,9 @@ import android.content.SharedPreferences;
  *   sec_N  - the tile's duration in seconds (user-configurable)
  *   end_N  - epoch millis when the running timer ends, 0 when not running
  *   ring_N - true while the finished timer is ringing
+ *
+ * For all timers:
+ *   sound  - URI of the picked alarm sound, absent to use the phone's own
  */
 final class Prefs {
 
@@ -39,6 +42,15 @@ final class Prefs {
 
     static void setTileSetup(Context c, int timerCount, boolean custom) {
         sp(c).edit().putInt("timer_count", timerCount).putBoolean("custom_enabled", custom).commit();
+    }
+
+    /** URI of the picked alarm sound, or null for the phone's own. */
+    static String sound(Context c) {
+        return sp(c).getString("sound", null);
+    }
+
+    static void setSound(Context c, String uri) {
+        sp(c).edit().putString("sound", uri).commit();
     }
 
     static int seconds(Context c, int slot) {
