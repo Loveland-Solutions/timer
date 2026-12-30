@@ -65,7 +65,13 @@
     <string name="check_battery">If alarms ever ring late, open App info and set Battery to Unrestricted.</string>
     <string name="btn_app_info">App info</string>
     <string name="btn_test">Test: ring in 5 seconds</string>
-    <string name="main_footer">Timers use your Alarm volume and sound, and ring through silent mode. If you use Do Not Disturb, allow alarms in its settings.</string>
+    <string name="main_footer">Timers use your Alarm volume and ring through silent mode. If you use Do Not Disturb, allow alarms in its settings.</string>
+
+    <string name="sound_label">Timer sound</string>
+    <string name="sound_default">Phone\'s alarm sound</string>
+    <string name="sound_picker_title">Timer sound</string>
+    <string name="btn_sound">Change</string>
+    <string name="desc_sound">Change timer sound</string>
 
     <!-- Custom timer screen -->
     <string name="custom_title">Set a timer</string>
@@ -92,6 +98,8 @@
     <string name="toast_custom_zero">Pick at least 1 second</string>
     <string name="toast_add_manually">Open the quick panel, tap Edit, and drag the Tile Timer tiles in.</string>
     <string name="toast_no_settings_screen">That settings screen isn\'t available on this phone.</string>
+    <string name="toast_no_sound_picker">This phone has no sound picker, so timers use its alarm sound.</string>
+    <string name="toast_sound_unusable">Tile Timer can\'t open that sound. Pick another one.</string>
     <string name="toast_test_busy">Tile 1 is already running — cancel it first.</string>
     <string name="toast_test_started">Lock the phone now; it should ring in 5 seconds.</string>
 </resources>

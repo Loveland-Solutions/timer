@@ -19,8 +19,8 @@ import android.os.VibratorManager;
 import android.provider.Settings;
 
 /**
- * Foreground service that rings when a timer finishes: loops the phone's alarm
- * sound on the ALARM stream (so it plays through silent mode and, unless alarms
+ * Foreground service that rings when a timer finishes: loops the picked sound
+ * (or the phone's alarm sound) on the ALARM stream (so it plays through silent mode and, unless alarms
  * are muted in Do Not Disturb, through DND too), vibrates, and posts the
  * full-screen "Time's up" notification. Stops itself after RING_TIMEOUT_MS.
  */
@@ -182,6 +182,13 @@ public class RingService extends Service {
     }
 
     private Ringtone loadRingtone() {
+        Uri picked = AlarmSound.picked(this);
+        if (picked != null) {
+            Ringtone r = RingtoneManager.getRingtone(this, picked);
+            if (r != null) {
+                return r;
+            }
+        }
         Uri uri = RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_ALARM);
         if (uri == null) {
             uri = Settings.System.DEFAULT_ALARM_ALERT_URI;
