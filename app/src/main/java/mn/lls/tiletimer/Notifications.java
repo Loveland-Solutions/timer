@@ -107,7 +107,9 @@ final class Notifications {
                 .addAction(action(c, R.string.action_stop,
                         ActionReceiver.ACTION_STOP_RING, TimerManager.REQ_STOP_BASE + slot, slot))
                 .addAction(action(c, R.string.action_plus_one,
-                        ActionReceiver.ACTION_PLUS, TimerManager.REQ_PLUS_BASE + slot, slot));
+                        ActionReceiver.ACTION_PLUS, TimerManager.REQ_PLUS_BASE + slot, slot))
+                .addAction(action(c, R.string.action_redo,
+                        ActionReceiver.ACTION_REDO, TimerManager.REQ_REDO_BASE + slot, slot));
         return b.build();
     }
 

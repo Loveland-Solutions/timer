@@ -11,8 +11,9 @@ interaction: one swipe, one tap, no unlocking.
 - Tap a running tile → cancels it.
 - When time is up: a full-screen **Time's up** screen appears over the lock screen,
   the phone's alarm sound loops on the *alarm* volume (so it rings through silent
-  mode), and it vibrates. **Stop** or **+1 min** on that screen or on the notification;
-  tapping the tile also stops it. It gives up on its own after 5 minutes.
+  mode), and it vibrates. **Stop**, **+1 min** or **Redo** (the same timer again, from
+  the start) on that screen or on the notification; tapping the tile also stops it.
+  It gives up on its own after 5 minutes.
 - The tiles are independent, so several timers can run at once.
 - Timers are re-armed after a reboot; one that would have fired while the phone was
   off shows a "Timer missed" notification instead.
@@ -82,10 +83,10 @@ Files:
 | `BaseTileService` + `Tile1`–`8Service`, `TileCustomService` | The Quick Settings tiles |
 | `TileConfig` | Which tiles exist; removed tiles have their service disabled |
 | `CustomTimerActivity` | The Custom tile's picker, shown over the lock screen |
-| `TimerManager` | start / cancel / extend / fire; exact alarms |
+| `TimerManager` | start / redo / cancel / extend / fire; exact alarms |
 | `Notifications` | Channels and the countdown / ringing / info notifications |
 | `RingService` | Plays the alarm, vibrates, 5-minute give-up |
-| `RingingActivity` | Full-screen Time's up with Stop / +1 min |
+| `RingingActivity` | Full-screen Time's up with Stop / +1 min / Redo |
 | `EdgeToEdge` | Keeps content clear of the system bars |
 | `AlarmReceiver`, `ActionReceiver`, `BootReceiver` | Alarm firing, notification buttons, reboot |
 | `MainActivity` | Durations, add-tiles button, permission checklist, test button |

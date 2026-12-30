@@ -58,6 +58,17 @@ public class RingingActivity extends Activity {
             }
         });
 
+        Button redo = findViewById(R.id.btnRedo);
+        redo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (slot >= 0) {
+                    TimerManager.redo(RingingActivity.this, slot);
+                }
+                finish();
+            }
+        });
+
         applyIntent(getIntent());
         startPulse();
     }
@@ -90,8 +101,10 @@ public class RingingActivity extends Activity {
         slot = intent == null ? -1 : intent.getIntExtra(TimerManager.EXTRA_SLOT, -1);
         TextView subtitle = findViewById(R.id.tvRingSubtitle);
         if (slot >= 0 && slot < Prefs.SLOTS) {
-            subtitle.setText(getString(R.string.ring_subtitle,
-                    TimerManager.formatDuration(this, Prefs.seconds(this, slot))));
+            String duration = TimerManager.formatDuration(this, Prefs.seconds(this, slot));
+            subtitle.setText(getString(R.string.ring_subtitle, duration));
+            Button redo = findViewById(R.id.btnRedo);
+            redo.setText(getString(R.string.ring_redo, duration));
         } else {
             subtitle.setText("");
         }
