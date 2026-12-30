@@ -27,6 +27,7 @@ final class TimerManager {
     static final int REQ_PLUS_BASE = 1400;
     static final int REQ_STOP_BASE = 1500;
     static final int REQ_RING_ACT_BASE = 1600;
+    static final int REQ_REDO_BASE = 1700;
 
     static final long ONE_MINUTE_MS = 60_000L;
 
@@ -56,6 +57,13 @@ final class TimerManager {
         Notifications.manager(c).notify(Notifications.NOTIF_COUNTDOWN_BASE + slot,
                 Notifications.countdown(c, slot, end));
         refreshTile(c, slot);
+    }
+
+    /** Stop a ringing timer and run its full duration again. Does nothing if it is no longer ringing. */
+    static void redo(Context c, int slot) {
+        if (Prefs.isRinging(c, slot)) {
+            start(c, slot);
+        }
     }
 
     /** Cancel a running (or ringing) timer. */

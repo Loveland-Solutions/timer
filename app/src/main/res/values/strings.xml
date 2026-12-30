@@ -32,6 +32,7 @@
     <string name="action_plus_one">+1 min</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_stop">Stop</string>
+    <string name="action_redo">Redo</string>
     <string name="info_missed_title">Timer missed</string>
     <string name="info_missed_text">The %1$s timer ended while the phone was off.</string>
     <string name="info_timeout_title">%1$s timer finished</string>
@@ -40,6 +41,7 @@
     <!-- Ringing screen -->
     <string name="ring_title">Time\'s up</string>
     <string name="ring_subtitle">%1$s timer</string>
+    <string name="ring_redo">Redo %1$s</string>
 
     <!-- Main screen -->
     <string name="main_heading">Tile Timer</string>
